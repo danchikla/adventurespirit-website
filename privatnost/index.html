@@ -263,7 +263,7 @@
       <li><strong>Pravo na povlačenje pristanka</strong> — u svakom trenutku, bez utjecaja na zakonitost dotadašnje obrade</li>
     </ul>
     <div class="highlight">
-      <p>Zahtjev za ostvarivanje prava pošaljite na <a href="mailto:info@adventurespirit.hr" style="color:var(--orange);font-weight:600">info@adventurespirit.hr</a> s naznakom "GDPR zahtjev". Odgovorit ćemo u roku <strong>30 dana</strong> od primitka zahtjeva (čl. 12(3) GDPR).</p>
+      <p>Zahtjev za ostvarivanje prava možete podnijeti putem <a href="/zahtjevi/" style="color:var(--orange);font-weight:600">obrasca za zahtjev</a> ili e-poštom na <a href="mailto:info@adventurespirit.hr" style="color:var(--orange);font-weight:600">info@adventurespirit.hr</a> s naznakom "GDPR zahtjev". Odgovorit ćemo u roku <strong>30 dana</strong> od primitka zahtjeva (čl. 12(3) GDPR).</p>
     </div>
     <p>Ako smatrate da obrađujemo vaše podatke nezakonito, imate pravo podnijeti pritužbu nadzornom tijelu:</p>
     <ul>
@@ -276,7 +276,7 @@
     <p>Primjenjujemo tehničke i organizacijske mjere zaštite osobnih podataka sukladne stanju tehnike:</p>
     <ul>
       <li>HTTPS enkripcija svih komunikacija (TLS 1.2+)</li>
-      <li>Hashiranje lozinki (bcrypt / PBKDF2)</li>
+      <li>Hashiranje lozinki (PBKDF2-HMAC-SHA256, 100.000 iteracija) i opcionalna dvofaktorska autentikacija (TOTP)</li>
       <li>Višerazinska kontrola pristupa (RBAC)</li>
       <li>Redovite sigurnosne kopije i monitoring</li>
       <li>Izolacija podataka po tenantima (multi-tenant arhitektura)</li>
