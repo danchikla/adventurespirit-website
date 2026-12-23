@@ -179,7 +179,6 @@ def header(lang, active_blog=True):
 <div class="topbar">
   <span class="tb-legal">''' + t["legal_line"] + '''</span>
   <span class="tb-contact">
-    <a href="tel:+385955041496">''' + ICON_PHONE + '''+385 95 504 1496</a>
     <a href="mailto:info@adventurespirit.hr">''' + ICON_MAIL + '''info@adventurespirit.hr</a>
     <a href="https://app.adventurespirit.hr" target="_blank" rel="noopener">''' + ICON_LOCK + '''GRC Portal</a>
   </span>
@@ -288,7 +287,6 @@ def footer(lang, articles):
           ''' + t["brand_line"] + '''<br>
           ''' + t["addr"] + '''<br>
           ''' + t["oib"] + '''<br>
-          <a href="tel:+385955041496">+385 95 504 1496</a><br>
           <a href="mailto:info@adventurespirit.hr">info@adventurespirit.hr</a>
         </p>
       </div>
@@ -2041,7 +2039,6 @@ def en_header():
 <div class="topbar">
   <span class="tb-legal">Adventure Spirit d.o.o. &middot; Zagreb, Croatia</span>
   <span class="tb-contact">
-    <a href="tel:+385955041496">''' + ICON_PHONE + '''+385 95 504 1496</a>
     <a href="mailto:info@adventurespirit.hr">''' + ICON_MAIL + '''info@adventurespirit.hr</a>
     <a href="https://app.adventurespirit.hr" target="_blank" rel="noopener">''' + ICON_LOCK + '''GRC Portal</a>
   </span>
@@ -4232,10 +4229,6 @@ def en_index():
         <h2>Get in touch</h2>
         <p>Need a compliance assessment, an ISO implementation, DORA or NIS2 preparation, or a demo of the GRC platform? Write to us - we reply within 24 hours.</p>
         <div class="contact-item">
-          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
-          <div><strong>Phone</strong><a href="tel:+385955041496" style="color:var(--orange);text-decoration:none">+385 95 504 1496</a></div>
-        </div>
-        <div class="contact-item">
           <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
           <div><strong>Email</strong>info@adventurespirit.hr</div>
         </div>
@@ -4368,7 +4361,6 @@ async function handleContact(e) {
       "name": "Adventure Spirit Consulting", "legalName": "Adventure Spirit d.o.o.",
       "alternateName": ["Adventure Spirit d.o.o.", "Adventure Spirit"],
       "url": SITE + "/en/", "email": "info@adventurespirit.hr",
-      "telephone": "+385 95 504 1496",
       "description": "Advisory in cyber security, GRC and compliance - Croatian Cybersecurity Act (NIS2), GDPR, DORA, ISO 27001, ISO 9001, ISO 14001 and ISO 22301.",
       "address": {"@type": "PostalAddress", "streetAddress": "Antuna Šoljana 22",
                   "postalCode": "10000", "addressLocality": "Zagreb", "addressCountry": "HR"},
@@ -5908,7 +5900,7 @@ def build_tool3(lang, articles):
     </div>
     <div class="print-head">
       <div class="ph-name">Adventure Spirit Consulting &middot; %s</div>
-      <div class="ph-meta">Adventure Spirit d.o.o. &middot; adventurespirit.hr &middot; info@adventurespirit.hr &middot; +385 95 504 1496</div>
+      <div class="ph-meta">Adventure Spirit d.o.o. &middot; adventurespirit.hr &middot; info@adventurespirit.hr</div>
     </div>
     <header class="art-head">
       <div class="eyebrow">%s</div>
@@ -7113,11 +7105,7 @@ def build_contact(lang, articles):
      "web": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>',
      "pin": '<svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
     }
-    kontakti = '''      <a class="kon-item" href="tel:+385955041496">
-        <span class="kon-ic">%s</span>
-        <span><b>%s</b>+385 95 504 1496</span>
-      </a>
-      <a class="kon-item" href="mailto:info@adventurespirit.hr">
+    kontakti = '''      <a class="kon-item" href="mailto:info@adventurespirit.hr">
         <span class="kon-ic">%s</span>
         <span><b>%s</b>info@adventurespirit.hr</span>
       </a>
@@ -7128,7 +7116,7 @@ def build_contact(lang, articles):
       <div class="kon-item static">
         <span class="kon-ic">%s</span>
         <span><b>%s</b>Antuna Šoljana 22, 10000 Zagreb</span>
-      </div>''' % (IC["tel"], k["tel_l"], IC["mail"], k["mail_l"],
+      </div>''' % (IC["mail"], k["mail_l"],
                    IC["web"], k["portal_l"], IC["pin"], k["sjed_l"])
 
     opcije = "\n".join('          <option>%s</option>' % o for o in k["teme"])
@@ -7262,12 +7250,11 @@ def build_contact(lang, articles):
       "mainEntity": {
         "@type": "Organization", "name": "Adventure Spirit Consulting",
         "legalName": "Adventure Spirit d.o.o.", "url": SITE + "/",
-        "email": "info@adventurespirit.hr", "telephone": "+385 95 504 1496",
+        "email": "info@adventurespirit.hr",
         "vatID": "HR72169598754",
         "address": {"@type": "PostalAddress", "streetAddress": "Antuna Šoljana 22",
                     "postalCode": "10000", "addressLocality": "Zagreb", "addressCountry": "HR"},
-        "contactPoint": {"@type": "ContactPoint", "contactType": "sales",
-                         "telephone": "+385 95 504 1496", "email": "info@adventurespirit.hr",
+        "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "info@adventurespirit.hr",
                          "availableLanguage": ["hr", "en"]},
       }}, {
       "@context": "https://schema.org", "@type": "BreadcrumbList",
